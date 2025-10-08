@@ -1,0 +1,26 @@
+/* Caja contenedora del header */
+.header {
+  background: #181a1f;
+  border-bottom: 1px solid #2c2f3b;
+  padding: 12px 20px;
+}
+.nav-box {
+  display: flex;
+  align-items: center; /* centra verticalmente */
+  justify-content: flex-start; /* todo alineado a la izquierda */
+  gap: 40px; /* espacio entre logo y menú */
+}
+
+/* Logo */
+.logo {
+  font-size: 20px;
+  margin: 0;
+  color: #6ea8fe;
+  font-weight: bold;
+}
+
+/* Menú con flexbox */
+.menu {
+  display: flex;
+  gap: 20px; 
+}

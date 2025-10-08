@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import "./Encabezado.css"; 
 
 export default function Encabezado() {
   const linkStyle = ({ isActive }) => ({
@@ -13,36 +14,24 @@ export default function Encabezado() {
 
   return (
     <header className="header">
-      <div
-        className="container"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        {/* Logo / Título */}
-        <h1 style={{ margin: 0, fontSize: "20px", color: "#6ea8fe" }}>
-          TP3 React
-        </h1>
+      <div className="nav-box">
+        <h1 className="logo">TP React</h1>
 
-        {/* Menú de navegación, si quiero agregar mas paginas en el futuro solo sumo otro <NavLink> */}
-        <nav
-          style={{
-            display: "flex",
-            gap: 20,
-          }}
-        >
-          
+        <nav className="menu">
           <NavLink to="/" end style={linkStyle}>
             Inicio
           </NavLink>
+          <NavLink to="/servicios" style={linkStyle}>
+            Servicios
+          </NavLink>
           <NavLink to="/contacto" style={linkStyle}>
             Contacto
+          </NavLink>
+          <NavLink to="/api" style={linkStyle}>
+            API
           </NavLink>
         </nav>
       </div>
     </header>
   );
-  
 }

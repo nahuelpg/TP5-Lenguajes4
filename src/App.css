@@ -1,128 +1,100 @@
-:root {
-  --bg: #0f1115;
-  --card: #181b22;
-  --text: #ffffff;
-  --muted: #a7b0c0;
-  --primary: #6ea8fe;
-  --danger: #ff6b6b;
+/* Contenedor de toda la vista de contacto */
+.contacto-hero {
+  display: grid;
+  grid-template-columns: 140px minmax(340px, 420px) minmax(460px, 1fr) 140px;
+  gap: 24px;
+  align-items: start;
+  padding: 24px 16px;
+  min-height: calc(100vh - 140px); 
+}
+.side-rect {
+  background: #2a2f3a;
+  border: 1px solid #222633;
+  border-radius: 12px;
+  min-height: 520px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  position: sticky;   
+  top: 24px;
 }
 
-* { box-sizing: border-box; }
-html, body, #root { height: 100%; }
-
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
-  color: var(--text);
-  background: var(--bg);
-}
-
-/* ====== LAYOUT ====== */
-.wrapper {
-  min-height: 100vh;
+.form-card {
   display: flex;
   flex-direction: column;
+  gap: 10px;
 }
 
-.header {
-  background: #11141a;
-  border-bottom: 1px solid #222633;
-}
-
-.main { flex: 1; }
-
-.footer {
-  text-align: center;
-  color: var(--muted);
-  padding: 24px 12px;
-  border-top: 1px solid #222633;
-  margin-top: 32px;
-}
-
-.container {
-  width: 100%;
-  max-width: 920px;
-  margin: 0 auto;         /* centra horizontalmente */
-  padding: 0 16px;
-}
-
-/* fila centrada dentro del main */
-.center-row {
-  display: flex;
-  justify-content: center;  /* centra horizontal */
-  align-items: flex-start;   
-  padding: 24px 0;
-  min-height: 70vh;
-}
-
-/* bloque principal de cada página */
-.card {
-  width: 100%;
-  max-width: 640px;         /* ancho cómodo del contenido */
-  margin: 0 auto;           /* centra la card */
-  background: var(--card);
+/* Tarjeta para el mapa: Es decir que ocupa toda la columna derecha */
+.map-card {
+  flex: 1;
   border: 1px solid #222633;
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 450px; 
 }
 
-/* ====== TIPOGRAFÍA ====== */
-h1 { margin: 0; font-size: 28px; letter-spacing: .2px; }
-h2 { margin: 0 0 10px; font-size: 20px; }
 
-/* ====== FORM ====== */
-.u-row { display: grid; gap: 12px; }
+/* El iframe del mapa que llena su contenedor */
+.map-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 
 .input {
-  display: inline-block;
   width: 100%;
   padding: 10px 12px;
-  border: 1px dashed #3a4254;
-  border-radius: 12px;
+  border-radius: 8px;
+  border: 1px solid #2f3646;
   background: #0f1320;
-  color: var(--muted);
+  color: #e8e8e8;
 }
 
 .btn {
-  display: inline-block;
-  padding: 10px 16px;
-  border: 1px solid #2a3244;
-  border-radius: 10px;
-  background: #141824;
-  color: var(--text);
-  cursor: pointer;
-}
-.btn:hover { border-color: #3b4761; }
-.btn-danger { border-color: #5b2a2a; color: #ffb3b3; }
-
-.meta { color: var(--muted); font-size: 13px; }
-.error { color: var(--danger); font-weight: 600; margin-top: 6px; }
-
-/* ====== PREVIEW ====== */
-.preview {
-  margin-top: 14px;
-  border: 1px solid #2a3142;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #0f1320;
-}
-.preview img { width: 100%; display: block; }
-.caption { padding: 8px 10px; color: var(--muted); font-size: 12px; }
-
-/* ====== FILE INPUT BUTTON ====== */
-input[type="file"]::file-selector-button {
-  padding: 8px 14px;
+  width: 100%;
+  padding: 10px 14px;
   border-radius: 8px;
-  border: none;
-  background: #0c66ec;   /* color del botón "Seleccionar archivo" */
-  color: #fff;
-  font-weight: 600;
+  border: 1px solid #2f3646;
+  background: #6ea8fe;
+  color: #0d1117;
+  font-weight: 700;
   cursor: pointer;
 }
-input[type="file"]::file-selector-button:hover {
-  background: #4a86d4;
+
+/* Responsive: en tablets/celulares se vuelve 1 columna */
+@media (max-width: 1100px) {
+  .contacto-hero {
+    grid-template-columns: 1fr;
+  }
+  .side-rect {
+    display: none;
+  }
+  .map-card {
+    min-height: 360px;
+  }
+}
+/*-----------------------------------------------------------------------------------*/
+.page-center {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;   /* centra horizontal */
+  align-items: center;       
+  padding: 20px;
 }
 
-/*--------------------------------------------------------------*/
+.card.card-xl {
+  width: 100%;
+  max-width: 640px;   
+  padding: 20px;
+  background: var(--card, #1a1d29);
+  border: 1px solid #222633;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+}
 
+.title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  text-align: center;
+}
